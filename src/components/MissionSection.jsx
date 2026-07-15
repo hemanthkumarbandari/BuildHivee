@@ -9,10 +9,10 @@ export function MissionSection() {
       <div style={{ maxWidth: 1440, margin: '0 auto' }}>
         <Reveal style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 24 }}>
           <div style={{ width: 12, height: 12, backgroundColor: theme.green, borderRadius: 2 }} />
-          <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: '2px', color: theme.green, textTransform: 'uppercase' }}>Our Focus</span>
+          <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: '2px', color: theme.green, textTransform: 'uppercase' }}>projects</span>
         </Reveal>
         <Reveal as="h2" delay={80} className="mission-h2" style={{ fontSize: 60, fontWeight: 700, color: theme.text, letterSpacing: '-2px', lineHeight: 1.1, marginBottom: 48, maxWidth: 1000 }}>
-          Where Craft Meets Performance.
+          Selected Work
         </Reveal>
         <Reveal delay={160} className="mission-img" style={{ borderRadius: 32, overflow: 'hidden', width: '100%', height: 380, boxShadow: '0 20px 60px rgba(42,41,38,0.1)' }}>
           <img src="/mission_team.png" alt="Mission team" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top' }} />

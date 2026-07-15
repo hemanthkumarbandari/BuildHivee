@@ -34,7 +34,7 @@ function useCountUp(target, duration = 2000) {
   return { count, ref };
 }
  
-function StatItem({ value, label, suffix = '' }) {
+export function StatItem({ value, label, suffix = '', darkTheme = false }) {
   const numericValue = parseInt(value.replace(/\D/g, ''));
   const prefix = value.match(/^\$/) ? '$' : '';
   const sfx = value.match(/[MBk+,]+$/) ? value.replace(/[0-9$]/g, '') : suffix;
@@ -45,7 +45,7 @@ function StatItem({ value, label, suffix = '' }) {
       <div className="stat-value" style={{ fontSize: 56, fontWeight: 700, color: theme.tangerine, letterSpacing: '-2px', lineHeight: 1 }}>
         {prefix}{count.toLocaleString()}{sfx}
       </div>
-      <p className="stat-label" style={{ color: '#CBD5E1', fontSize: 15, marginTop: 8, fontWeight: 400 }}>{label}</p>
+      <p className="stat-label" style={{ color: darkTheme ? '#CBD5E1' : theme.textMuted, fontSize: 15, marginTop: 8, fontWeight: 400 }}>{label}</p>
     </div>
   );
 }
@@ -107,7 +107,7 @@ export function AboutSection() {
                 lineHeight: 1.1,
                 marginBottom: 24,
               }}
-            >About BuildHive</h2>
+            >Behind the Screen</h2>
           </div>
 
           {/* ── RIGHT COLUMN — naturally taller → drives the sticky effect ── */}
@@ -144,9 +144,9 @@ export function AboutSection() {
                 borderTop: '1px solid rgba(255,255,255,0.1)',
               }}
             >
-              <StatItem value="50+" label="Projects completed" />
-              <StatItem value="$12M" label="Client revenue generated" />
-              <StatItem value="2,500" label="Hours saved" />
+              <StatItem value="50+" label="Projects completed" darkTheme={true} />
+              <StatItem value="$12M" label="Client revenue generated" darkTheme={true} />
+              <StatItem value="2,500" label="Hours saved" darkTheme={true} />
             </div>
           </div>
         </div>

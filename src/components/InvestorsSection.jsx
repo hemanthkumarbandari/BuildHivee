@@ -79,9 +79,9 @@ export function InvestorsSection() {
       <div className="investors-heading" style={{ maxWidth: 1440, margin: '0 auto', padding: '0 24px' }}>
         <Reveal style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 20 }}>
           <div style={{ width: 12, height: 12, backgroundColor: theme.green, borderRadius: 2 }} />
-          <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: '2px', color: theme.green, textTransform: 'uppercase' }}>Our Partners</span>
+          <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: '2px', color: theme.green, textTransform: 'uppercase' }}>technologies</span>
         </Reveal>
-        <Reveal as="h2" delay={80} className="investors-h2" style={{ fontSize: 52, fontWeight: 700, color: theme.text, letterSpacing: '-1.5px', lineHeight: 1.1, marginBottom: 48 }}>Trusted By Visionaries</Reveal>
+        <Reveal as="h2" delay={80} className="investors-h2" style={{ fontSize: 52, fontWeight: 700, color: theme.text, letterSpacing: '-1.5px', lineHeight: 1.1, marginBottom: 48 }}>Our Stack</Reveal>
       </div>
       <InvestorRow items={row1} />
       <InvestorRow items={row2} />

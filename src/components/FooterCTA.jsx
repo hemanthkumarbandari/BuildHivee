@@ -24,7 +24,7 @@ export function FooterCTA() {
       <Reveal className="prefooter-inner" style={{ position: 'relative', zIndex: 1, maxWidth: 1440, margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 60, flexWrap: 'wrap' }}>
         <div style={{ flex: '1 1 280px' }}>
           <h2 className="prefooter-h2" style={{ fontSize: 52, fontWeight: 500, color: theme.text, letterSpacing: '-1.5px', lineHeight: 1.15, marginBottom: 0 }}>
-            Elevate Your<br />Digital Presence.
+            Let's Build Something
           </h2>
         </div>
         <div className="prefooter-right" style={{ flex: '1 1 400px', maxWidth: 520 }}>
