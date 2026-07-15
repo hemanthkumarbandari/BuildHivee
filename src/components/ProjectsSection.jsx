@@ -91,32 +91,19 @@ export default function ProjectsSection() {
     const mm = gsap.matchMedia();
 
     mm.add('(min-width: 1024px)', () => {
-      // Pin the sticky container for the full viewport height
-      const trigger = ScrollTrigger.create({
-        trigger: section,
-        start: 'top top',
-        end: '+=1',          // minimal — Observer controls progression
-        pin: sticky,
-        pinSpacing: true,
-      });
+      // Forward declare trigger so observer can use it
+      let trigger;
 
-      // Observer intercepts wheel/touch and fires discrete callbacks
       const observer = Observer.create({
-        target: section,
-        type: 'wheel,touch',
+        target: window,
+        type: 'wheel,touch,pointer',
         preventDefault: true,
         tolerance: 50,
         onUp: () => {
           if (animatingRef.current) return;
           if (indexRef.current <= 0) {
-            // At first card — release pin and scroll to previous section
             observer.disable();
-            trigger.disable();
-            window.scrollTo({ top: section.offsetTop - 1, behavior: 'smooth' });
-            setTimeout(() => {
-              trigger.enable();
-              observer.enable();
-            }, 800);
+            window.scrollTo({ top: trigger.start - 10, behavior: 'smooth' });
             return;
           }
           prev();
@@ -124,21 +111,25 @@ export default function ProjectsSection() {
         onDown: () => {
           if (animatingRef.current) return;
           if (indexRef.current >= TOTAL - 1) {
-            // At last card — release pin and scroll to next section
             observer.disable();
-            trigger.disable();
-            window.scrollTo({
-              top: section.offsetTop + section.offsetHeight,
-              behavior: 'smooth',
-            });
-            setTimeout(() => {
-              trigger.enable();
-              observer.enable();
-            }, 800);
+            window.scrollTo({ top: trigger.end + 10, behavior: 'smooth' });
             return;
           }
           next();
         },
+      });
+      observer.disable();
+
+      trigger = ScrollTrigger.create({
+        trigger: section,
+        start: 'top top',
+        end: '+=200',
+        pin: sticky,
+        pinSpacing: true,
+        onEnter: () => observer.enable(),
+        onEnterBack: () => observer.enable(),
+        onLeave: () => observer.disable(),
+        onLeaveBack: () => observer.disable(),
       });
 
       return () => {
@@ -168,14 +159,13 @@ export default function ProjectsSection() {
       ref={sectionRef}
       className="relative z-10 w-full"
       style={{
-        backgroundColor: theme.surface,
         borderBottom: `1px solid ${theme.border}`,
       }}
     >
       <div
         ref={stickyRef}
         className="relative w-full overflow-clip"
-        style={{ padding: '80px 24px 40px', height: '100vh', display: 'flex', flexDirection: 'column' }}
+        style={{ backgroundColor: theme.surface, padding: '80px 24px 40px', height: '100vh', display: 'flex', flexDirection: 'column' }}
       >
         <div style={{ maxWidth: 1440, margin: '0 auto', width: '100%', display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}>
 
