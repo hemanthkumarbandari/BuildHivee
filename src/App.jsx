@@ -6,6 +6,7 @@ import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { AboutSection } from './components/AboutSection';
 import { MissionSection } from './components/MissionSection';
+import ProjectsSection from './components/ProjectsSection';
 import { LogoMarquee } from './components/LogoMarquee';
 import { InvestorsSection } from './components/InvestorsSection';
 import { FooterCTA } from './components/FooterCTA';
@@ -55,7 +56,7 @@ export default function App() {
       <div style={{ position: 'relative', zIndex: 10, backgroundColor: theme.surface, marginBottom: footerHeight, boxShadow: '0 20px 40px rgba(0,0,0,0.1)' }}>
         <HeroSection />
         <LogoMarquee />
-        <MissionSection />
+        <ProjectsSection />        
         <SectionPlaceholder title="services" heading="What We Do" />
         <SectionPlaceholder title="What companies lack" heading="The Problems We Solve" />
         <AboutSection />
