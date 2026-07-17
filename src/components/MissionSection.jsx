@@ -1,7 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { ChevronDown, ShieldCheck, Award, Database, ArrowUp } from 'lucide-react';
+import React from 'react';
 import { theme } from '../theme';
-import logoImg from '../../logo.png';
 import { Reveal } from './Reveal';
 export function MissionSection() {
   return (
@@ -33,5 +31,4 @@ export function MissionSection() {
     </section>
   );
 }
- 
-// ─── Values Section ───────────────────────────────────────────────────────────
+// ─── Values Section ───────────────────────────────────────────────────────────

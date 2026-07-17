@@ -1,21 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ChevronDown, ShieldCheck, Award, Database, ArrowUp } from 'lucide-react';
+import { ChevronDown} from 'lucide-react';
 import { theme } from '../theme';
-import logoImg from '../../logo.png';
 export function Navbar() {
   const [hidden, setHidden] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const lastY = useRef(0);
-
   useEffect(() => {
     const HERO_THRESHOLD = 80; // px — below this, never hide
-
     const onScroll = () => {
       const currentY = window.scrollY;
       const scrollingDown = currentY > lastY.current;
-
-      setScrolled(currentY > 20);
-
       if (currentY <= HERO_THRESHOLD) {
         // Always visible at top of page
         setHidden(false);
@@ -26,14 +19,11 @@ export function Navbar() {
         // Scrolling up → show
         setHidden(false);
       }
-
       lastY.current = currentY;
     };
-
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
-
   return (
     <nav
       style={{
@@ -68,7 +58,6 @@ export function Navbar() {
             BuildHive
           </span>
         </div>
-
         <div style={{ display: 'flex', alignItems: 'center', gap: 32 }} className="nav-links">
           {['Craft', 'The Proof', 'The Edge', 'Contact'].map((item) => (
             <div
@@ -82,7 +71,6 @@ export function Navbar() {
             </div>
           ))}
         </div>
-
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }} className="nav-auth">
           <button
             style={{
@@ -100,5 +88,4 @@ export function Navbar() {
     </nav>
   );
 }
- 
-// ─── Hero Section (staggered load-in) ─────────────────────────────────────────
+// ─── Hero Section (staggered load-in) ─────────────────────────────────────────

@@ -1,10 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { ChevronDown, ShieldCheck, Award, Database, ArrowUp } from 'lucide-react';
-import { theme } from '../theme';
-import logoImg from '../../logo.png';
-import { Footer } from './Footer';
-import { Reveal } from './Reveal';
-import { Navbar } from './Navbar';
+import React from 'react';
 export function GlobalAnimationStyles() {
   return (
     <style>{`
@@ -12,7 +6,6 @@ export function GlobalAnimationStyles() {
         from { opacity: 0; transform: translateY(24px); }
         to { opacity: 1; transform: translateY(0); }
       }
-
       .reveal {
         opacity: 0;
         transform: translateY(28px);
@@ -23,7 +16,6 @@ export function GlobalAnimationStyles() {
         opacity: 1;
         transform: translateY(0);
       }
-
       /* ── Mobile: disable all scroll/fade animations ── */
       @media (max-width: 768px) {
         .reveal,
@@ -40,7 +32,6 @@ export function GlobalAnimationStyles() {
           transform: none !important;
         }
       }
-
       /* ── About sticky left column ── */
       .about-left-col {
         position: sticky;
@@ -51,9 +42,6 @@ export function GlobalAnimationStyles() {
       @media (max-width: 768px) {
         .about-left-col { position: static !important; top: auto !important; }
       }
-
-
-
       /* ── Prefooter Circle Floating Animations ── */
       @keyframes floatSlow1 {
         0%, 100% { transform: translateY(0) translateX(0); }
@@ -71,13 +59,11 @@ export function GlobalAnimationStyles() {
         0%, 100% { transform: translateY(0) translateX(0); }
         50% { transform: translateY(36px) translateX(20px); }
       }
-
       .float-circle-1 { animation: floatSlow1 32s ease-in-out infinite; }
       .float-circle-2 { animation: floatSlow2 38s ease-in-out infinite; }
       .float-circle-3 { animation: floatSlow3 42s ease-in-out infinite; }
       .float-circle-4 { animation: floatSlow4 28s ease-in-out infinite; }
       .float-circle-5 { animation: floatSlow1 48s ease-in-out infinite; }
-
       /* ============================================================
          RESPONSIVE — max-width (existing project pattern)
          Desktop ≥1024px: untouched.
@@ -85,11 +71,9 @@ export function GlobalAnimationStyles() {
          Mobile-large: ≤ 767px
          Mobile: ≤ 480px
       ============================================================ */
-
       /* ── Base: prevent horizontal overflow everywhere ── */
       *, *::before, *::after { box-sizing: border-box; }
       img, video { max-width: 100%; height: auto; }
-
       /* ── Navbar ── */
       @media (max-width: 1023px) {
         .nav-links { display: none !important; }
@@ -101,7 +85,6 @@ export function GlobalAnimationStyles() {
         .nav-logo { height: 32px !important; }
         .nav-auth button { padding: 8px 14px !important; font-size: 12px !important; }
       }
-
       /* ── Hero section ── */
       @media (max-width: 1023px) {
         .hero-grid {
@@ -126,7 +109,6 @@ export function GlobalAnimationStyles() {
       @media (max-width: 480px) {
         .hero-h1 { font-size: 34px !important; }
       }
-
       /* ── About section ── */
       @media (max-width: 1023px) {
         .about-grid {
@@ -146,7 +128,6 @@ export function GlobalAnimationStyles() {
         /* NO overflow:hidden here — it would break sticky on wider mobiles */
         .about-section { padding: 64px 20px !important; }
       }
-
       /* ── Mission section ── */
       @media (max-width: 1023px) {
         .mission-h2 { font-size: clamp(32px, 5.5vw, 52px) !important; margin-bottom: 32px !important; }
@@ -158,12 +139,10 @@ export function GlobalAnimationStyles() {
         .mission-img { height: 200px !important; border-radius: 20px !important; }
         .mission-section { padding: 60px 16px 48px !important; }
       }
-
       /* ── Logo marquee heading ── */
       @media (max-width: 767px) {
         .marquee-section { padding-top: 20px !important; padding-bottom: 20px !important; }
       }
-
       /* ── Values section ── */
       @media (max-width: 1023px) {
         .values-grid { grid-template-columns: 1fr 1fr !important; gap: 16px !important; }
@@ -172,7 +151,6 @@ export function GlobalAnimationStyles() {
         .values-grid { grid-template-columns: 1fr !important; }
         .values-section { padding: 60px 16px 72px !important; }
       }
-
       /* ── Investors section ── */
       @media (max-width: 767px) {
         .investors-heading { padding: 0 16px !important; }
@@ -184,7 +162,6 @@ export function GlobalAnimationStyles() {
         .investor-card { width: 140px !important; }
         .investors-h2 { font-size: 28px !important; }
       }
-
       /* ── Pre-footer CTA (Start Now / newsletter) ── */
       @media (max-width: 1023px) {
         .prefooter-inner {
@@ -222,7 +199,6 @@ export function GlobalAnimationStyles() {
           padding: 16px !important;
         }
       }
-
       /* ── Footer ── */
       @media (max-width: 1023px) {
         .footer-grid {
@@ -237,12 +213,10 @@ export function GlobalAnimationStyles() {
         .footer-bottom { flex-direction: column !important; gap: 12px !important; text-align: center !important; }
         .footer-bottom-links { flex-direction: column !important; gap: 8px !important; }
       }
-
       /* ── Scroll-to-top button ── */
       @media (max-width: 480px) {
         .scroll-top-btn { right: 12px !important; bottom: 16px !important; }
       }
-
       @media (prefers-reduced-motion: reduce) {
         .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
         .flip-face { transition: none !important; }
@@ -251,5 +225,4 @@ export function GlobalAnimationStyles() {
     `}</style>
   );
 }
- 
-// ─── Reveal-on-scroll wrapper ──────────────────────────────────────────────────
+// ─── Reveal-on-scroll wrapper ──────────────────────────────────────────────────

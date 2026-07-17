@@ -1,8 +1,6 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { ChevronDown, ShieldCheck, Award, Database, ArrowUp } from 'lucide-react';
+import React from 'react';
+import {  ShieldCheck, Award, Database} from 'lucide-react';
 import { theme } from '../theme';
-import logoImg from '../../logo.png';
-import { Footer } from './Footer';
 import { Reveal } from './Reveal';
 const values = [
   {
@@ -24,8 +22,6 @@ const values = [
     bg: '#EFF6FF',   // soft blue-50 (matching card 1)
   },
 ];
- 
-
 export function ValuesSection() {
   return (
     <section className="values-section" style={{ backgroundColor: theme.surface, padding: '80px 24px 100px' }}>
@@ -64,5 +60,4 @@ export function ValuesSection() {
     </section>
   );
 }
- 
-// ─── Pre-Footer CTA ── "Start Now" with newsletter subscribe ─────────────────
+// ─── Pre-Footer CTA ── "Start Now" with newsletter subscribe ─────────────────

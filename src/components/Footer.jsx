@@ -1,16 +1,11 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { ChevronDown, ShieldCheck, Award, Database, ArrowUp } from 'lucide-react';
+import React from 'react';
 import { theme } from '../theme';
-import logoImg from '../../logo.png';
-import { Reveal } from './Reveal';
 const footerLinks = [
   { title: 'CRAFT', links: ['Web Apps', 'Digital Products', 'Dashboards', 'E-Commerce'] },
   { title: 'THE PROOF', links: ['Case Studies', 'Testimonials', 'Awards', 'Performance'] },
   { title: 'THE EDGE', links: ['Tech Stack', 'Design System', 'Speed', 'SEO'] },
   { title: 'CONTACT', links: ['Start Project', 'Careers', 'Twitter', 'LinkedIn'] },
 ];
- 
-
 export function Footer() {
   const linkStyle = {
     display: 'block',
@@ -21,7 +16,6 @@ export function Footer() {
     textDecoration: 'none',
     transition: 'color 0.2s',
   };
- 
   return (
     <footer style={{ background: 'linear-gradient(135deg, #102128 0%, #15323C 100%)', borderTop: 'none' }}>
       <div className="footer-grid" style={{ maxWidth: 1440, margin: '0 auto', padding: '72px 24px 48px', display: 'grid', gridTemplateColumns: '260px 1fr', gap: 80 }}>
@@ -71,5 +65,4 @@ export function Footer() {
     </footer>
   );
 }
- 
-// ─── App ──────────────────────────────────────────────────────────────────────
+// ─── App ──────────────────────────────────────────────────────────────────────

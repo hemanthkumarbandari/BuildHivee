@@ -1,12 +1,9 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { ChevronDown, ShieldCheck, Award, Database, ArrowUp } from 'lucide-react';
+import React, { useEffect,  useState } from 'react';
+import {     ArrowUp } from 'lucide-react';
 import { theme } from '../theme';
-import logoImg from '../../logo.png';
-import { Navbar } from './Navbar';
 export function ScrollProgress() {
   const [progress, setProgress] = useState(0);
   const [visible, setVisible] = useState(false);
- 
   useEffect(() => {
     const onScroll = () => {
       const scrollTop = window.scrollY;
@@ -18,13 +15,11 @@ export function ScrollProgress() {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
- 
   const size = 52;
   const stroke = 3;
   const radius = (size - stroke * 2) / 2;
   const circumference = 2 * Math.PI * radius;
   const offset = circumference - (progress / 100) * circumference;
- 
   return (
     <button
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
@@ -81,5 +76,4 @@ export function ScrollProgress() {
     </button>
   );
 }
- 
-// ─── Navbar ───────────────────────────────────────────────────────────────────
+// ─── Navbar ───────────────────────────────────────────────────────────────────

@@ -1,19 +1,15 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { ChevronDown, ShieldCheck, Award, Database, ArrowUp } from 'lucide-react';
+import React, { useEffect,  useState } from 'react';
 import { theme } from '../theme';
-import logoImg from '../../logo.png';
 export function HeroSection() {
   const [mounted, setMounted] = useState(false);
   useEffect(() => {
     const t = requestAnimationFrame(() => setMounted(true));
     return () => cancelAnimationFrame(t);
   }, []);
- 
   const fadeStep = (delay) => ({
     opacity: mounted ? 1 : 0,
     animation: mounted ? `heroFadeUp 0.8s cubic-bezier(0.22,0.68,0.32,1) ${delay}ms both` : 'none',
   });
- 
   return (
     <div style={{ backgroundColor: theme.surface, paddingBottom: 180 }}>
       <section
@@ -26,7 +22,6 @@ export function HeroSection() {
           overflow: 'hidden',
         }}
       >
-
         <div style={{ position: 'relative', zIndex: 1, maxWidth: 580 }}>
           <h1 className="hero-h1" style={{ fontSize: 64, fontWeight: 700, lineHeight: 1.1, color: theme.text, marginBottom: 24, letterSpacing: '-2px', ...fadeStep(0) }}>
             High-End Apps<br />& Websites
@@ -44,7 +39,6 @@ export function HeroSection() {
             </button>
           </div>
         </div>
-
         <div style={{ position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', height: '100%', ...fadeStep(180) }}>
           <div style={{ borderRadius: 36, overflow: 'hidden', height: 360, marginBottom: 20, boxShadow: '0 8px 40px rgba(42,41,38,0.1)' }}>
             <img src="/hero_team.png" alt="Team collaborating" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
@@ -65,16 +59,3 @@ export function HeroSection() {
     </div>
   );
 }
- 
-// ─── Logo Marquee ─────────────────────────────────────────────────────────────
-const logos = [
-  { name: 'Scribie', icon: '⊕' },
-  { name: 'Streamwork', icon: '⬡' },
-  { name: 'Starshift', icon: '▶' },
-  { name: 'Snapicker', icon: '◆' },
-  { name: 'Syntry.ai', icon: '◈' },
-  { name: 'Skybridge', icon: '◇' },
-  { name: 'Stackly', icon: '⊞' },
-  { name: 'Simvex', icon: '◉' },
-];
-

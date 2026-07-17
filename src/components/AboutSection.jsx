@@ -1,13 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ChevronDown, ShieldCheck, Award, Database, ArrowUp } from 'lucide-react';
 import { theme } from '../theme';
-import logoImg from '../../logo.png';
-import { GlobalAnimationStyles } from './GlobalAnimationStyles';
 function useCountUp(target, duration = 2000) {
   const [count, setCount] = useState(0);
   const ref = useRef(null);
   const started = useRef(false);
- 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -30,16 +26,13 @@ function useCountUp(target, duration = 2000) {
     observer.observe(el);
     return () => observer.disconnect();
   }, [target, duration]);
- 
   return { count, ref };
 }
- 
 export function StatItem({ value, label, suffix = '', darkTheme = false }) {
   const numericValue = parseInt(value.replace(/\D/g, ''));
   const prefix = value.match(/^\$/) ? '$' : '';
   const sfx = value.match(/[MBk+,]+$/) ? value.replace(/[0-9$]/g, '') : suffix;
   const { count, ref } = useCountUp(numericValue);
- 
   return (
     <div ref={ref}>
       <div className="stat-value" style={{ fontSize: 56, fontWeight: 700, color: theme.tangerine, letterSpacing: '-2px', lineHeight: 1 }}>
@@ -49,10 +42,8 @@ export function StatItem({ value, label, suffix = '', darkTheme = false }) {
     </div>
   );
 }
- 
 // (useSectionParallax removed — sticky left column uses CSS position:sticky,
 // no JS parallax needed. See .about-left-col in GlobalAnimationStyles.)
- 
 export function AboutSection() {
   return (
     /*
@@ -109,7 +100,6 @@ export function AboutSection() {
               }}
             >Behind the Screen</h2>
           </div>
-
           {/* ── RIGHT COLUMN — naturally taller → drives the sticky effect ── */}
           <div className="about-right-col">
             {/* Intro paragraph — larger type */}
@@ -122,17 +112,14 @@ export function AboutSection() {
             }}>
               We build professional websites, live dashboards, and high-performance apps that elevate your brand. We are a freelance studio obsessed with craft, speed, and pushing the web to its limits.
             </p>
-
             {/* Body paragraph 1 */}
             <p style={{ fontSize: 18, color: '#94A3B8', lineHeight: 1.7, marginBottom: 24, fontWeight: 400 }}>
               At BuildHive, we engineer bespoke digital experiences that don't just look stunning, but perform flawlessly.
             </p>
-
             {/* Body paragraph 2 */}
             <p style={{ fontSize: 18, color: '#94A3B8', lineHeight: 1.7, marginBottom: 80, fontWeight: 400 }}>
               As a dedicated freelance studio, we obsess over craft, speed, and producing measurable results for our clients.
             </p>
-
             {/* Stats row — scrolls into view while heading stays locked */}
             <div
               className="about-stats"
@@ -154,5 +141,4 @@ export function AboutSection() {
     </section>
   );
 }
- 
-// ─── Mission Section ──────────────────────────────────────────────────────────
+// ─── Mission Section ──────────────────────────────────────────────────────────

@@ -1,18 +1,13 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { ChevronDown, ShieldCheck, Award, Database, ArrowUp } from 'lucide-react';
+import React, {   useState } from 'react';
 import { theme } from '../theme';
-import logoImg from '../../logo.png';
-import { Footer } from './Footer';
 import { Reveal } from './Reveal';
 export function FooterCTA() {
   const [email, setEmail] = useState('');
   const [submitted, setSubmitted] = useState(false);
-
   const handleSubmit = (e) => {
     e.preventDefault();
     if (email.trim()) setSubmitted(true);
   };
-
   return (
     <section className="prefooter-section" style={{ position: 'relative', overflow: 'hidden', backgroundColor: '#EBEBF2', padding: '100px 24px' }}>
       {/* ── Geometric mosaic decorations ── */}
@@ -20,7 +15,6 @@ export function FooterCTA() {
       <div style={{ position: 'absolute', top: '40%', left: '15%', width: '20%', height: '60%', backgroundColor: 'rgba(15, 23, 42, 0.03)', pointerEvents: 'none' }} />
       <div style={{ position: 'absolute', top: '0', right: '10%', width: '30%', height: '100%', backgroundColor: 'rgba(15, 23, 42, 0.02)', pointerEvents: 'none' }} />
       <div style={{ position: 'absolute', bottom: '0', right: '0', width: '15%', height: '60%', backgroundColor: 'rgba(15, 23, 42, 0.04)', pointerEvents: 'none' }} />
-
       <Reveal className="prefooter-inner" style={{ position: 'relative', zIndex: 1, maxWidth: 1440, margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 60, flexWrap: 'wrap' }}>
         <div style={{ flex: '1 1 280px' }}>
           <h2 className="prefooter-h2" style={{ fontSize: 52, fontWeight: 500, color: theme.text, letterSpacing: '-1.5px', lineHeight: 1.15, marginBottom: 0 }}>
@@ -53,5 +47,4 @@ export function FooterCTA() {
     </section>
   );
 }
- 
-// ─── Investors Section — scroll-driven horizontal drift ──────────────────────
+// ─── Investors Section — scroll-driven horizontal drift ──────────────────────

@@ -5,7 +5,6 @@ import { GlobalAnimationStyles } from './components/GlobalAnimationStyles';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { AboutSection } from './components/AboutSection';
-import { MissionSection } from './components/MissionSection';
 import ProjectsSection from './components/ProjectsSection';
 import { LogoMarquee } from './components/LogoMarquee';
 import { InvestorsSection } from './components/InvestorsSection';
