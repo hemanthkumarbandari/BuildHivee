@@ -7,6 +7,8 @@ import { HeroSection } from './components/HeroSection';
 import { AboutSection } from './components/AboutSection';
 import ProjectsSection from './components/ProjectsSection';
 import { LogoMarquee } from './components/LogoMarquee';
+import { ServicesSection } from './components/ServicesSection';
+import { ProblemsSection } from './components/ProblemsSection';
 import { InvestorsSection } from './components/InvestorsSection';
 import { FooterCTA } from './components/FooterCTA';
 import { Footer } from './components/Footer';
@@ -56,8 +58,8 @@ export default function App() {
         <HeroSection />
         <LogoMarquee />
         <ProjectsSection />        
-        <SectionPlaceholder title="services" heading="What We Do" />
-        <SectionPlaceholder title="What companies lack" heading="The Problems We Solve" />
+        <ServicesSection />
+        <ProblemsSection />
         <AboutSection />
         <InvestorsSection />
         <FooterCTA />

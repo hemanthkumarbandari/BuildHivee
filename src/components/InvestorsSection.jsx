@@ -1,8 +1,13 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { ChevronDown, ShieldCheck, Award, Database, ArrowUp } from 'lucide-react';
 import { theme } from '../theme';
+import logoImg from '../../logo.png';
+import { Footer } from './Footer';
 import { Reveal } from './Reveal';
+
 function InvestorRow({ items, reverse = false }) {
   const doubled = [...items, ...items];
+
   return (
     <div style={{ overflow: 'hidden', position: 'relative', marginBottom: 24, display: 'flex' }}>
       <div
@@ -50,22 +55,32 @@ function InvestorRow({ items, reverse = false }) {
     </div>
   );
 }
+
 const investorsList = [
-  { name: 'Sequoia', icon: 'C' },
-  { name: 'Andreessen', icon: '≡' },
-  { name: 'Lightspeed', icon: '⬡' },
-  { name: 'Index', icon: '◎' },
-  { name: 'Benchmark', icon: '⬡' },
-  { name: 'Founders Fund', icon: '▦' },
-  { name: 'Greylock', icon: '◻' },
-  { name: 'Accel', icon: '◈' },
-  { name: 'Bessemer', icon: '▲' },
+  { name: 'React', icon: '⚛' },
+  { name: 'Node.js', icon: '⬢' },
+  { name: 'Next.js', icon: '▲' },
+  { name: 'Express', icon: 'E' },
+  { name: '3D Animations', icon: '⚄' },
+  { name: 'APIs', icon: '⇄' },
+  { name: 'Flask', icon: '🌶' },
+  { name: 'MongoDB', icon: '🍃' },
+  { name: 'PostgreSQL', icon: '🐘' },
+  { name: 'GSAP', icon: 'G' },
+  { name: 'Tailwind', icon: '〰' },
+  { name: 'Python', icon: '🐍' },
+  { name: 'TypeScript', icon: 'T' },
+  { name: 'Three.js', icon: '△' },
+  { name: 'Jenkins', icon: '⚙' },
 ];
+
+
 export function InvestorsSection() {
   // Use more items per row to ensure seamless looping on wider screens
-  const row1 = [...investorsList.slice(0, 5), ...investorsList.slice(5, 7)];
-  const row2 = [...investorsList.slice(3, 8), ...investorsList.slice(0, 2)];
-  const row3 = [...investorsList.slice(1, 6), ...investorsList.slice(7, 9)];
+  const row1 = [...investorsList.slice(0, 8)];
+  const row2 = [...investorsList.slice(4, 12)];
+  const row3 = [...investorsList.slice(7, 15)];
+
   return (
     <section style={{ backgroundColor: theme.bgAlt, padding: '96px 0 96px', overflow: 'hidden' }}>
       <div className="investors-heading" style={{ maxWidth: 1440, margin: '0 auto', padding: '0 24px' }}>
@@ -81,4 +96,5 @@ export function InvestorsSection() {
     </section>
   );
 }
-// ─── Footer ───────────────────────────────────────────────────────────────────
+ 
+// ─── Footer ───────────────────────────────────────────────────────────────────
