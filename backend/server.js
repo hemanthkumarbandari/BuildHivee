@@ -48,13 +48,28 @@ initDb();
 
 const transporter = nodemailer.createTransport({
   host: process.env.SMTP_HOST,
-  port: process.env.SMTP_PORT,
-  secure: false, // true for 465, false for other ports
+  port: parseInt(process.env.SMTP_PORT, 10),
+  secure: parseInt(process.env.SMTP_PORT, 10) === 465,
+  family: 4, // Force IPv4 to bypass Render's IPv6 ENETUNREACH issue
   auth: {
     user: process.env.SMTP_USER,
     pass: process.env.SMTP_PASS,
   },
+  tls: {
+    rejectUnauthorized: false
+  }
 });
+
+// Verify SMTP connection on startup
+if (process.env.SMTP_USER) {
+  transporter.verify((error) => {
+    if (error) {
+      console.error('SMTP connection failed:', error.message);
+    } else {
+      console.log('SMTP server is ready to send emails');
+    }
+  });
+}
 
 app.post('/api/newsletter', async (req, res) => {
   const { email } = req.body;
@@ -87,10 +102,12 @@ app.post('/api/contact', async (req, res) => {
       [fullName, email, phone, country, subject, message]
     );
 
-    // 2. Send Email via Nodemailer
-    const mailOptions = {
+    // 2. Send Email to Admin
+    const adminMailOptions = {
       from: `"BuildHive Contact Form" <${process.env.SMTP_USER}>`,
-      to: process.env.RECEIVER_EMAIL || process.env.SMTP_USER,
+      to: process.env.RECEIVER_EMAIL && process.env.RECEIVER_EMAIL !== 'where_to_send_leads@company.com' 
+            ? process.env.RECEIVER_EMAIL 
+            : process.env.SMTP_USER,
       subject: `New Lead: ${subject}`,
       text: `
         You have a new contact submission!
@@ -106,8 +123,33 @@ app.post('/api/contact', async (req, res) => {
       `,
     };
 
+    // 3. Send Auto-Reply to the User
+    const userMailOptions = {
+      from: `"BuildHive Team" <${process.env.SMTP_USER}>`,
+      to: email,
+      subject: `Thank you for reaching out to BuildHive!`,
+      text: `
+        Hi ${fullName},
+
+        Thank you for contacting BuildHive. We have received your message regarding "${subject}" and our team will get back to you shortly.
+
+        Here is a copy of your message:
+        ----------------------------------
+        ${message}
+        ----------------------------------
+
+        Best regards,
+        The BuildHive Team
+      `,
+    };
+
     if (process.env.SMTP_USER) {
-      await transporter.sendMail(mailOptions);
+      try {
+        await transporter.sendMail(adminMailOptions);
+        await transporter.sendMail(userMailOptions);
+      } catch (emailError) {
+        console.error('Failed to send email:', emailError.message);
+      }
     } else {
       console.warn('SMTP_USER not provided. Skipping email dispatch.');
     }
