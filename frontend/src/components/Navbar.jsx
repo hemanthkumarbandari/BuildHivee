@@ -30,7 +30,7 @@ export function Navbar() {
     if (location.hash === '#our-studio') {
       const el = document.getElementById('our-studio');
       if (el) {
-        setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 100);
+        setTimeout(() => el.scrollIntoView({ behavior: 'auto' }), 100);
       }
     }
   }, [location]);
