@@ -4,9 +4,22 @@ import { Reveal } from './Reveal';
 export function FooterCTA() {
   const [email, setEmail] = useState('');
   const [submitted, setSubmitted] = useState(false);
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (email.trim()) setSubmitted(true);
+    if (!email.trim()) return;
+    
+    try {
+      const response = await fetch('/api/newsletter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email.trim() })
+      });
+      if (response.ok) {
+        setSubmitted(true);
+      }
+    } catch (error) {
+      console.error('Newsletter subscription failed:', error);
+    }
   };
   return (
     <section className="prefooter-section" style={{ position: 'relative', overflow: 'hidden', backgroundColor: '#EBEBF2', padding: '100px 24px' }}>

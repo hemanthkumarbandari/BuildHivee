@@ -22,12 +22,16 @@ export default function ContactPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData)
       });
-      if (!response.ok) throw new Error('Submission failed');
+      if (!response.ok) {
+        const errorData = await response.json();
+        console.error('Server error details:', errorData);
+        throw new Error('Submission failed');
+      }
       setStatus('success');
       setFormData({ fullName: '', email: '', phone: '', country: '', subject: '', message: '' });
       setTimeout(() => setStatus('idle'), 5000);
     } catch (error) {
-      console.error(error);
+      console.error('Contact submission error:', error);
       setStatus('error');
       setTimeout(() => setStatus('idle'), 5000);
     }
