@@ -1,14 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { theme } from '../theme';
 const logos = [
-  { name: 'Acme Corp', icon: '⊕' },
-  { name: 'TechFlow', icon: '⬡' },
-  { name: 'Nexus', icon: '▶' },
-  { name: 'Vanguard', icon: '◆' },
-  { name: 'Synergy', icon: '◈' },
-  { name: 'Zenith', icon: '◇' },
-  { name: 'Apex', icon: '⊞' },
-  { name: 'Quantum', icon: '◉' },
+  { name: 'Sophrion', icon: '⊕' },
+  { name: 'NGS', icon: '⬡' },
+  { name: 'Grahmind', icon: '▶' },
+  { name: 'IQuantum', icon: '◆' },
+  { name: 'Sophrion', icon: '⊕' },
+  { name: 'NGS', icon: '⬡' },
+  { name: 'Grahmind', icon: '▶' },
+  { name: 'IQuantum', icon: '◆' },
 ];
 function FlipItem({ name, icon }) {
   const [hovered, setHovered] = useState(false);

@@ -1,11 +1,11 @@
 import React from 'react';
 import { theme } from '../theme';
+
 const footerLinks = [
-  { title: 'CRAFT', links: ['Web Apps', 'Digital Products', 'Dashboards', 'E-Commerce'] },
-  { title: 'THE PROOF', links: ['Case Studies', 'Testimonials', 'Awards', 'Performance'] },
-  { title: 'THE EDGE', links: ['Tech Stack', 'Design System', 'Speed', 'SEO'] },
-  { title: 'CONTACT', links: ['Start Project', 'Careers', 'Twitter', 'LinkedIn'] },
+  { title: 'CRAFT', links: ['Web Apps', 'Digital Products', 'Dashboards', 'E-Commerce', 'Admin panel', 'Data Analytics', 'Portfolios', 'Mobile development'] },
+  { title: 'CONTACT', links: ['Start Project', 'Twitter', 'LinkedIn'] },
 ];
+
 export function Footer() {
   const linkStyle = {
     display: 'block',
@@ -16,6 +16,7 @@ export function Footer() {
     textDecoration: 'none',
     transition: 'color 0.2s',
   };
+
   return (
     <footer style={{ background: 'linear-gradient(135deg, #102128 0%, #15323C 100%)', borderTop: 'none' }}>
       <div className="footer-grid" style={{ maxWidth: 1440, margin: '0 auto', padding: '72px 24px 48px', display: 'grid', gridTemplateColumns: '260px 1fr', gap: 80 }}>
@@ -26,18 +27,8 @@ export function Footer() {
             </span>
           </div>
           <p style={{ color: '#C7D2FE', fontSize: 18, fontWeight: 700, lineHeight: 1.4, marginBottom: 24, maxWidth: 220 }}>Professional Websites & High-Performance Apps</p>
-          <p style={{ color: '#94A3B8', fontSize: 13, lineHeight: 1.8, marginBottom: 6 }}>475 Cherry Dr, Troy, Michigan<br />48083 United States</p>
-          <p style={{ color: '#94A3B8', fontSize: 13, marginBottom: 28 }}>(248) 823-3200</p>
-          <div style={{ display: 'flex', gap: 16 }}>
-            {['𝕏', 'in', 'ig'].map((social) => (
-              <div key={social} style={{ color: '#94A3B8', fontSize: 16, fontWeight: 600, cursor: 'pointer', transition: 'color 0.2s' }}
-                onMouseEnter={(e) => (e.currentTarget.style.color = '#FFFFFF')}
-                onMouseLeave={(e) => (e.currentTarget.style.color = '#94A3B8')}
-              >{social}</div>
-            ))}
-          </div>
         </div>
-        <div className="footer-links-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr) 1.2fr', gap: 32 }}>
+        <div className="footer-links-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr) 1.2fr', gap: 32 }}>
           {footerLinks.map((col) => (
             <div key={col.title}>
               <p style={{ color: '#FFFFFF', fontSize: 12, fontWeight: 700, letterSpacing: '1px', marginBottom: 20 }}>{col.title}</p>
@@ -48,7 +39,7 @@ export function Footer() {
           ))}
           <div>
             <p style={{ color: '#FFFFFF', fontSize: 12, fontWeight: 700, letterSpacing: '1px', marginBottom: 20 }}>GET IN TOUCH</p>
-            <a href="mailto:hello@company.com" style={{ ...linkStyle, color: '#94A3B8' }} onMouseEnter={(e) => (e.currentTarget.style.color = '#FFFFFF')} onMouseLeave={(e) => (e.currentTarget.style.color = '#94A3B8')}>hello@company.com</a>
+            <a href="mailto:builddhivee@gmail.com" style={{ ...linkStyle, color: '#94A3B8' }} onMouseEnter={(e) => (e.currentTarget.style.color = '#FFFFFF')} onMouseLeave={(e) => (e.currentTarget.style.color = '#94A3B8')}>builddhivee@gmail.com</a>
           </div>
         </div>
       </div>
@@ -65,4 +56,3 @@ export function Footer() {
     </footer>
   );
 }
-// ─── App ──────────────────────────────────────────────────────────────────────

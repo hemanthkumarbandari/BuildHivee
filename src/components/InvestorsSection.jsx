@@ -1,8 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { ChevronDown, ShieldCheck, Award, Database, ArrowUp } from 'lucide-react';
-import { theme } from '../theme';
-import logoImg from '../../logo.png';
-import { Footer } from './Footer';
+import React from 'react';
 import { Reveal } from './Reveal';
 
 function InvestorRow({ items, reverse = false }) {

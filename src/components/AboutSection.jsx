@@ -54,9 +54,10 @@ export function AboutSection() {
      * Mobile (<768px): sticky disabled, columns stack normally
      */
     <section
+      id="our-studio"
       className="about-section"
       style={{
-        backgroundColor: '#0D2830',
+        backgroundColor: '#000000',
         /* Generous vertical padding creates the scroll distance for sticky to be visible.
            Top padding = section entry breathing room.
            Bottom padding = keeps sticky alive until stats row passes the heading. */

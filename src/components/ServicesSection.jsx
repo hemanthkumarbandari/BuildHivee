@@ -105,16 +105,10 @@ export function ServicesSection() {
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: rightColRef.current,
-          start: 'top 20%', // starts pinning when top of cards hits 20% from top of viewport
-          end: `+=${cards.length * 800}`, // amount of scroll distance for the effect
-          scrub: 1, // smooth scrubbing
+          start: 'top 120px', 
+          end: `+=${cards.length * 800}`, 
+          scrub: 1, 
           pin: true,
-          snap: {
-            snapTo: 1 / (cards.length - 1), // snaps to exact progress points for each card
-            duration: { min: 0.2, max: 0.5 },
-            delay: 0.05, // triggers snap almost immediately after scroll stops
-            ease: "power2.inOut"
-          },
           onUpdate: (self) => {
             const transitions = cards.length - 1;
             // Add a small threshold offset so it highlights a bit earlier
@@ -172,7 +166,7 @@ export function ServicesSection() {
 
   return (
     <section ref={sectionRef} style={{ backgroundColor: theme.surface, position: 'relative', padding: '120px 24px 160px' }}>
-      <div style={{ maxWidth: 1440, margin: '0 auto', display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1.6fr', gap: isMobile ? 64 : 100, alignItems: 'start' }}>
+      <div style={{ maxWidth: 1440, margin: '0 auto', display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '0.8fr 2fr', gap: isMobile ? 64 : 100, alignItems: 'start' }}>
         
         {/* LEFT COLUMN: Sticky Sidebar */}
         <div style={{ position: isMobile ? 'static' : 'sticky', top: '120px', width: '100%' }}>
