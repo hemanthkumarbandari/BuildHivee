@@ -1,4 +1,5 @@
 import React from 'react';
+import { theme } from '../theme';
 import { Reveal } from './Reveal';
 
 function InvestorRow({ items, reverse = false }) {
